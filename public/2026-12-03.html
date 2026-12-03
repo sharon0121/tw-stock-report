@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>台股盤後 12/3（四）</title>
+<script>
+(function(){
+  document.documentElement.classList.add(localStorage.getItem('theme')||'dark');
+})();
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--sub:#8e8e93;
+  --sep:#e5e5ea;--blue:#007aff;--green:#34c759;--red:#ff3b30;
+  --yellow:#ff9500;--dot:#007aff;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#000;--card:#1c1c1e;--text:#f5f5f7;--sub:#aeaeb2;--sep:#2c2c2e}
+}
+/* 強制深/淺色（覆蓋 media query） */
+html.dark{--bg:#000;--card:#1c1c1e;--text:#f5f5f7;--sub:#aeaeb2;--sep:#2c2c2e}
+html.light{--bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--sub:#8e8e93;--sep:#e5e5ea}
+html.dark .type-etf{background:#1a2a3a;color:#64b5f6}
+html.dark .type-stk{background:#3a1a1a;color:#ef9a9a}
+html.dark .badge-chg{background:#1a2240;color:#64b5f6}
+html.dark .badge-heat.hot{background:#3a2000;color:#ffa726}
+html.dark .badge-heat.cold{background:#002040;color:#64b5f6}
+html.dark .chip{background:#2c2c2e}
+html.dark .chip.green{background:#0a2a0a;color:#66bb6a}
+html.dark .chip.red{background:#2a0a0a;color:#ef9a9a}
+.theme-btn{background:none;border:none;font-size:18px;cursor:pointer;padding:4px 6px;line-height:1;border-radius:8px}
+.theme-btn:hover{background:var(--sep)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
+  background:var(--bg);color:var(--text);
+  max-width:480px;margin:0 auto;padding-bottom:48px;font-size:14px;
+}
+.hdr{
+  background:var(--card);padding:10px 16px 12px;
+  border-bottom:1px solid var(--sep);position:sticky;top:0;z-index:9;
+}
+.hdr-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.nav-btn{
+  background:var(--bg);border:1px solid var(--sep);color:var(--blue);
+  font-size:13px;font-weight:600;padding:5px 12px;border-radius:8px;
+  cursor:pointer;white-space:nowrap;
+}
+.nav-btn:disabled{color:var(--sub);cursor:default;opacity:.4}
+.nav-today{
+  font-size:12px;color:var(--sub);font-weight:600;
+  text-decoration:none;padding:5px 8px;
+}
+.hdr-title{font-size:17px;font-weight:700;margin-bottom:8px}
+.hdr-lights{display:flex;gap:6px;font-size:14px;font-weight:600}
+.hdr-lights span{cursor:pointer;padding:5px 12px;border-radius:20px;transition:background .15s,opacity .15s;user-select:none}
+.hdr-lights span:hover{opacity:.8}
+.hdr-bull.active{background:rgba(224,53,53,.18)}
+.hdr-neu.active{background:rgba(255,149,0,.18)}
+.hdr-bear.active{background:rgba(0,170,98,.18)}
+.hdr-changes{margin-top:6px;font-size:12px;color:var(--sub)}
+.hdr-hint{margin-top:4px;font-size:11px;color:var(--sub)}
+.group-label{
+  font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+  padding:12px 16px 4px;text-transform:uppercase
+}
+/* 兩欄 grid */
+.card-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6px;padding:0 8px;
+}
+.card{
+  background:var(--card);border-radius:12px;
+  border:1.5px solid var(--sep);overflow:hidden;min-width:0;
+}
+.card.changed{border-color:var(--blue)}
+/* 展開時佔滿整排 */
+.card.open{grid-column:span 2}
+.card-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:10px 10px 8px;cursor:pointer;gap:6px;
+}
+.ct-left{flex:1;min-width:0;overflow:hidden}
+.ct-right{text-align:right;flex-shrink:0}
+.light,.light-bull,.light-neu,.light-bear{font-size:20px;line-height:1;font-weight:800}
+.light-bull{color:#e03535}
+.light-neu{color:var(--yellow)}
+.light-bear{color:#00aa62}
+.hdr-bull{color:#e03535;font-weight:700}
+.hdr-neu{color:var(--yellow);font-weight:700}
+.hdr-bear{color:#00aa62;font-weight:700}
+.rec-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.rec-buy{background:rgba(255,59,48,.12);color:var(--red)}
+.rec-sell{background:rgba(52,199,89,.12);color:var(--green)}
+.name-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:2px 0}
+.sid{font-size:11px;color:var(--sub)}
+.sname{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px}
+.close-price{font-size:18px;font-weight:700;line-height:1.1}
+.chg-val{font-size:12px;font-weight:600}
+.chg-val.up{color:var(--red)}
+.chg-val.dn{color:var(--green)}
+.conclusion{font-size:11px;color:var(--sub);margin-top:3px;line-height:1.4;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 展開後結論不截斷 */
+.card.open .conclusion{display:block;-webkit-line-clamp:unset}
+/* 主要訊號（一行） */
+.top-sig{font-size:12px;font-weight:600;margin-top:5px}
+.top-sig.sig-pos{color:var(--red)}
+.top-sig.sig-neg{color:var(--green)}
+.toggle-btn{font-size:12px;color:var(--blue);margin-top:6px;display:flex;align-items:center;gap:3px;font-weight:600;white-space:nowrap}
+.toggle-icon{font-size:14px;transition:transform .2s;display:inline-block}
+.card.open .toggle-icon{transform:rotate(45deg)}
+.type-etf,.type-stk{font-size:10px;padding:1px 5px;border-radius:4px;font-weight:600}
+.type-etf{background:#e8f4fd;color:#0277bd}
+.type-stk{background:#fce4ec;color:#c62828}
+@media(prefers-color-scheme:dark){
+  .type-etf{background:#1a2a3a;color:#64b5f6}
+  .type-stk{background:#3a1a1a;color:#ef9a9a}
+}
+.badge-chg{font-size:11px;background:#e8f0fe;color:var(--blue);padding:1px 6px;border-radius:10px;font-weight:600}
+.badge-heat{font-size:11px;padding:1px 6px;border-radius:10px;font-weight:600}
+.badge-heat.hot{background:#fff3e0;color:#e65100}
+.badge-heat.cold{background:#e3f2fd;color:#0277bd}
+@media(prefers-color-scheme:dark){
+  .badge-chg{background:#1a2240;color:#64b5f6}
+  .badge-heat.hot{background:#3a2000;color:#ffa726}
+  .badge-heat.cold{background:#002040;color:#64b5f6}
+}
+.pbar{padding:0 14px 10px}
+.pbar-track{position:relative;height:5px;background:var(--sep);border-radius:3px;margin-bottom:5px}
+.pbar-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--yellow),var(--red));border-radius:3px}
+.pbar-dot{position:absolute;top:-4px;width:12px;height:12px;background:var(--dot);border:2px solid var(--card);border-radius:50%}
+.pbar-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--sub)}
+.pbar-labels .cur{color:var(--text);font-weight:600}
+.detail{display:none;padding:0 14px 14px;border-top:1px solid var(--sep)}
+.card.open .detail{display:block}
+.d-row{display:flex;gap:12px;margin-top:12px}
+.d-col{flex:1;min-width:0}
+.d-label{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.3px;margin-bottom:5px}
+.d-label.mt8{margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:12px;padding:3px 8px;border-radius:6px;background:var(--bg);color:var(--text);font-weight:500}
+.chip.green{background:#e8f8ed;color:#1b5e20}
+.chip.red{background:#fdecea;color:#b71c1c}
+@media(prefers-color-scheme:dark){
+  .chip{background:#2c2c2e}
+  .chip.green{background:#0a2a0a;color:#66bb6a}
+  .chip.red{background:#2a0a0a;color:#ef9a9a}
+}
+.scenarios{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.sc-row{font-size:12px;padding:7px 10px;border-radius:7px;line-height:1.4}
+.sc-row.up{background:rgba(52,199,89,.1);border-left:3px solid var(--green)}
+.sc-row.dn{background:rgba(255,59,48,.1);border-left:3px solid var(--red)}
+.obs{padding-left:16px;font-size:12px;color:var(--sub)}
+.obs li{margin-bottom:3px;line-height:1.4}
+.lesson{background:var(--card);margin:8px 8px 4px;border-radius:12px;padding:14px;border:1px solid var(--sep)}
+.lesson-hd{font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.5px;margin-bottom:5px}
+.lesson-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.lesson-body{font-size:12px;color:var(--sub);line-height:1.6}
+.disc{font-size:11px;color:var(--sub);text-align:center;padding:16px}
+/* 搜尋欄 */
+.search-wrap{padding:8px 8px 4px;position:sticky;top:var(--hdr-h,110px);z-index:8;background:var(--bg)}
+.search-box{display:flex;align-items:center;background:var(--card);border:1.5px solid var(--sep);border-radius:10px;padding:0 10px;gap:6px}
+.search-icon{font-size:14px;flex-shrink:0}
+#search{flex:1;border:none;background:transparent;padding:10px 0;font-size:15px;color:var(--text);outline:none;min-width:0}
+#search::placeholder{color:var(--sub);font-size:13px}
+.clear-btn{background:none;border:none;color:var(--sub);font-size:16px;cursor:pointer;padding:4px;line-height:1}
+.no-result{text-align:center;padding:32px 16px;color:var(--sub);font-size:14px}
+.card.hidden{display:none}
+.group-label.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-nav">
+    <button class="nav-btn" id="nav-prev">← 前一天</button>
+    <a href="today.html" class="nav-today">今天</a>
+    <div style="display:flex;gap:6px;align-items:center">
+      <a href="guide.html" class="nav-today" style="color:var(--blue)">📚 指南</a>
+      <button class="theme-btn" id="theme-toggle">🌙</button>
+    </div>
+  </div>
+  <div class="hdr-title">📊 台股盤後報告 12/3（四）</div>
+  <div class="hdr-lights">
+    <span class="hdr-bull">▲ 可買進 2</span>
+    <span class="hdr-neu">— 觀望 10</span>
+    <span class="hdr-bear">▼ 建議賣出 8</span>
+  </div>
+  <div class="hdr-hint">多方=留意進場機會・注意=留意風險</div>
+  <div class="hdr-changes">⚡ 燈號異動：0050 元大台灣50、00927 群益半導體收益、2317 鴻海、2303 聯電</div>
+</div>
+<script>window.__REPORT_DATE="2026-12-03";window.__AVAILABLE_DATES=["2026-11-07", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03"];</script>
+<div class="search-wrap">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input id="search" type="search" placeholder="輸入代號或名稱，例如 2330 或台積電" autocomplete="off">
+    <button id="search-clear" class="clear-btn" style="display:none">✕</button>
+  </div>
+</div>
+<div id="no-result" class="no-result" style="display:none">找不到符合的股票</div>
+<div id="grp-etf" class="group-label">📦 ETF</div>
+<div class="card-grid" id="grid-etf">
+<div class="card changed" data-sid="0050" data-name="元大台灣50" data-light="🟡">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-neu">—</span>
+      <div class="name-row">
+        <span class="type-etf">ETF</span><span class="sid">0050</span><span class="sname">元大台灣50</span>
+        <span class="badge-chg">▼→—</span><span class="badge-heat hot">🔥 過熱</span>
+      </div>
+      <div class="conclusion">技術面短期過熱，建議觀察是否有回調，中期趨勢仍需確認。</div>
+      <div class="top-sig sig-pos">📈 站上 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">99.2</div>
+      <div class="chg-val up">+1.33%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:74%"></div>
+    <div class="pbar-dot" style="left:calc(74% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔83.5</span><span>🔻94.1</span>
+    <span class="cur">▲99.2</span><span>🔺104.8</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 95.8</div>
+        <div class="chip">MA20 95.2</div>
+        <div class="chip">MA60 104.8</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 80/64</div>
+        <div class="chip">RSI 48</div>
+        <div class="chip">布↑105.1</div>
+        <div class="chip">布↓85.4</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip green">外資 +5612萬</div>
+        <div class="chip green">投信 +3394萬</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 94 支撐 → 有機會嘗試挑戰 105 壓力區</div><div class="sc-row dn">② 若跌破 94 → 下一支撐看 84，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>20 日均線（95）能否持續支撐</li><li>支撐區 94 是否守住</li><li>KD 偏高（80），觀察是否出現死叉</li></ul>
+</div>
+</div><div class="card changed" data-sid="00927" data-name="群益半導體收益" data-light="🟡">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-neu">—</span>
+      <div class="name-row">
+        <span class="type-etf">ETF</span><span class="sid">00927</span><span class="sname">群益半導體收益</span>
+        <span class="badge-chg">▼→—</span>
+      </div>
+      <div class="conclusion">短線站上均線，但訊號分歧，需更多確認方向。</div>
+      <div class="top-sig sig-pos">📈 站上 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">30.5</div>
+      <div class="chg-val dn">-0.07%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:71%"></div>
+    <div class="pbar-dot" style="left:calc(71% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔25.6</span><span>🔻29.7</span>
+    <span class="cur">▲30.5</span><span>🔺32.5</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 29.6</div>
+        <div class="chip">MA20 29.4</div>
+        <div class="chip">MA60 33.9</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 78/63</div>
+        <div class="chip">RSI 49</div>
+        <div class="chip">布↑32.5</div>
+        <div class="chip">布↓26.2</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip green">外資 +869萬</div>
+        <div class="chip red">投信 -26萬</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 30 支撐 → 有機會嘗試挑戰 33 壓力區</div><div class="sc-row dn">② 若跌破 30 → 下一支撐看 26，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>20 日均線（29）能否持續支撐</li><li>支撐區 30 是否守住</li><li>KD 偏高（78），觀察是否出現死叉</li></ul>
+</div>
+</div><div class="card" data-sid="00400A" data-name="主動國泰動能高息" data-light="🟡">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-neu">—</span>
+      <div class="name-row">
+        <span class="type-etf">ETF</span><span class="sid">00400A</span><span class="sname">主動國泰動能高息</span>
+        <span class="badge-heat hot">🔥 過熱</span>
+      </div>
+      <div class="conclusion">技術面短期過熱，建議觀察是否有回調，中期趨勢仍需確認。</div>
+      <div class="top-sig sig-pos">📈 站上 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">12.3</div>
+      <div class="chg-val up">+1.65%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:74%"></div>
+    <div class="pbar-dot" style="left:calc(74% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔9.5</span><span>🔻11.6</span>
+    <span class="cur">▲12.3</span><span>🔺13.3</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 11.7</div>
+        <div class="chip">MA20 11.6</div>
+        <div class="chip">MA60 13.7</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 81/63</div>
+        <div class="chip">RSI 48</div>
+        <div class="chip">布↑13.3</div>
+        <div class="chip">布↓9.8</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip green">外資 +6115萬</div>
+        <div class="chip red">投信 —</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 12 支撐 → 有機會嘗試挑戰 13 壓力區</div><div class="sc-row dn">② 若跌破 12 → 下一支撐看 10，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>20 日均線（12）能否持續支撐</li><li>支撐區 12 是否守住</li><li>KD 偏高（81），觀察是否出現死叉</li></ul>
+</div>
+</div><div class="card" data-sid="00881" data-name="國泰台灣科技龍頭" data-light="🟡">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-neu">—</span>
+      <div class="name-row">
+        <span class="type-etf">ETF</span><span class="sid">00881</span><span class="sname">國泰台灣科技龍頭</span>
+        <span class="badge-heat hot">🔥 過熱</span>
+      </div>
+      <div class="conclusion">技術面短期過熱，建議觀察是否有回調，中期趨勢仍需確認。</div>
+      <div class="top-sig sig-pos">📈 站上 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">44.1</div>
+      <div class="chg-val up">+1.61%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:80%"></div>
+    <div class="pbar-dot" style="left:calc(80% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔35.5</span><span>🔻41.5</span>
+    <span class="cur">▲44.1</span><span>🔺46.3</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 42.4</div>
+        <div class="chip">MA20 41.6</div>
+        <div class="chip">MA60 47.5</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 83/68</div>
+        <div class="chip">RSI 50</div>
+        <div class="chip">布↑46.5</div>
+        <div class="chip">布↓36.8</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip green">外資 +516萬</div>
+        <div class="chip red">投信 —</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 42 支撐 → 有機會嘗試挑戰 46 壓力區</div><div class="sc-row dn">② 若跌破 42 → 下一支撐看 36，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>20 日均線（42）能否持續支撐</li><li>支撐區 42 是否守住</li><li>KD 偏高（83），觀察是否出現死叉</li></ul>
+</div>
+</div><div class="card" data-sid="00891" data-name="中信關鍵半導體" data-light="🟡">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-neu">—</span>
+      <div class="name-row">
+        <span class="type-etf">ETF</span><span class="sid">00891</span><span class="sname">中信關鍵半導體</span>
+        
+      </div>
+      <div class="conclusion">短線站上均線，但訊號分歧，需更多確認方向。</div>
+      <div class="top-sig sig-pos">📈 站上 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">29.8</div>
+      <div class="chg-val up">+1.05%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:73%"></div>
+    <div class="pbar-dot" style="left:calc(73% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔24.2</span><span>🔻28.2</span>
+    <span class="cur">▲29.8</span><span>🔺31.9</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 28.4</div>
+        <div class="chip">MA20 28.3</div>
+        <div class="chip">MA60 32.2</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 79/61</div>
+        <div class="chip">RSI 48</div>
+        <div class="chip">布↑31.9</div>
+        <div class="chip">布↓24.7</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip green">外資 +1529萬</div>
+        <div class="chip red">投信 —</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 28 支撐 → 有機會嘗試挑戰 32 壓力區</div><div class="sc-row dn">② 若跌破 28 → 下一支撐看 24，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>20 日均線（28）能否持續支撐</li><li>支撐區 28 是否守住</li><li>KD 偏高（79），觀察是否出現死叉</li></ul>
+</div>
+</div><div class="card" data-sid="009816" data-name="凱基台灣TOP50" data-light="🔴">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-bear">▼</span>
+      <div class="name-row">
+        <span class="type-etf">ETF</span><span class="sid">009816</span><span class="sname">凱基台灣TOP50</span>
+        <span class="rec-badge rec-sell">建議賣出</span>
+      </div>
+      <div class="conclusion">跌破中期均線，中期趨勢轉弱，宜觀望為主。</div>
+      <div class="top-sig sig-pos">📈 站上 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">14.5</div>
+      <div class="chg-val up">+0.83%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:66%"></div>
+    <div class="pbar-dot" style="left:calc(66% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔12.4</span><span>🔻14.0</span>
+    <span class="cur">▲14.5</span><span>🔺15.6</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 14.1</div>
+        <div class="chip">MA20 14.1</div>
+        <div class="chip">MA60 15.5</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 78/62</div>
+        <div class="chip">RSI 46</div>
+        <div class="chip">布↑15.6</div>
+        <div class="chip">布↓12.7</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip green">外資 +363萬</div>
+        <div class="chip red">投信 —</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 14 支撐 → 有機會嘗試挑戰 16 壓力區</div><div class="sc-row dn">② 若跌破 14 → 下一支撐看 12，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>20 日均線（14）能否持續支撐</li><li>支撐區 14 是否守住</li><li>KD 偏高（78），觀察是否出現死叉</li></ul>
+</div>
+</div><div class="card" data-sid="0056" data-name="元大高股息" data-light="🔴">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-bear">▼</span>
+      <div class="name-row">
+        <span class="type-etf">ETF</span><span class="sid">0056</span><span class="sname">元大高股息</span>
+        <span class="rec-badge rec-sell">建議賣出</span>
+      </div>
+      <div class="conclusion">跌破中期均線，中期趨勢轉弱，宜觀望為主。</div>
+      <div class="top-sig sig-neg">📉 跌破 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">49.0</div>
+      <div class="chg-val up">+0.06%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:49%"></div>
+    <div class="pbar-dot" style="left:calc(49% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔43.9</span><span>🔻48.7</span>
+    <span class="cur">▲49.0</span><span>🔺54.2</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 48.1</div>
+        <div class="chip">MA20 49.4</div>
+        <div class="chip">MA60 53.4</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 66/51</div>
+        <div class="chip">RSI 43</div>
+        <div class="chip">布↑54.5</div>
+        <div class="chip">布↓44.2</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip red">外資 -624萬</div>
+        <div class="chip green">投信 +863萬</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 49 支撐 → 有機會嘗試挑戰 54 壓力區</div><div class="sc-row dn">② 若跌破 49 → 下一支撐看 44，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>近 3 天能否站回 20 日均線（49）</li><li>支撐區 49 是否守住</li><li>外資連續賣超是否改變方向</li></ul>
+</div>
+</div><div class="card" data-sid="00878" data-name="國泰永續高股息" data-light="🔴">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-bear">▼</span>
+      <div class="name-row">
+        <span class="type-etf">ETF</span><span class="sid">00878</span><span class="sname">國泰永續高股息</span>
+        <span class="rec-badge rec-sell">建議賣出</span>
+      </div>
+      <div class="conclusion">跌破中期均線，中期趨勢轉弱，宜觀望為主。</div>
+      <div class="top-sig sig-neg">📉 跌破 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">29.8</div>
+      <div class="chg-val dn">-0.67%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:43%"></div>
+    <div class="pbar-dot" style="left:calc(43% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔27.5</span><span>🔻30.0</span>
+    <span class="cur">▲29.8</span><span>🔺32.8</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 29.7</div>
+        <div class="chip">MA20 30.4</div>
+        <div class="chip">MA60 32.5</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 59/49</div>
+        <div class="chip">RSI 42</div>
+        <div class="chip">布↑33.0</div>
+        <div class="chip">布↓27.8</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip red">外資 -89萬</div>
+        <div class="chip red">投信 -200萬</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 30 支撐 → 有機會嘗試挑戰 33 壓力區</div><div class="sc-row dn">② 若跌破 30 → 下一支撐看 28，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>近 3 天能否站回 20 日均線（30）</li><li>支撐區 30 是否守住</li><li>外資連續賣超是否改變方向</li></ul>
+</div>
+</div><div class="card" data-sid="00919" data-name="群益台灣精選高息" data-light="🔴">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-bear">▼</span>
+      <div class="name-row">
+        <span class="type-etf">ETF</span><span class="sid">00919</span><span class="sname">群益台灣精選高息</span>
+        <span class="rec-badge rec-sell">建議賣出</span>
+      </div>
+      <div class="conclusion">跌破中期均線，中期趨勢轉弱，宜觀望為主。</div>
+      <div class="top-sig sig-neg">📉 跌破 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">28.6</div>
+      <div class="chg-val dn">-0.97%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:39%"></div>
+    <div class="pbar-dot" style="left:calc(39% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔26.4</span><span>🔻28.9</span>
+    <span class="cur">▲28.6</span><span>🔺32.1</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 28.8</div>
+        <div class="chip">MA20 29.6</div>
+        <div class="chip">MA60 31.2</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 58/49</div>
+        <div class="chip">RSI 39</div>
+        <div class="chip">布↑32.3</div>
+        <div class="chip">布↓27.0</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip red">外資 -5948萬</div>
+        <div class="chip red">投信 —</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 29 支撐 → 有機會嘗試挑戰 32 壓力區</div><div class="sc-row dn">② 若跌破 29 → 下一支撐看 26，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>近 3 天能否站回 20 日均線（30）</li><li>支撐區 29 是否守住</li><li>外資連續賣超是否改變方向</li></ul>
+</div>
+</div><div class="card" data-sid="00406A" data-name="主動中信台灣收益" data-light="🔴">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-bear">▼</span>
+      <div class="name-row">
+        <span class="type-etf">ETF</span><span class="sid">00406A</span><span class="sname">主動中信台灣收益</span>
+        <span class="badge-heat hot">🔥 過熱</span><span class="rec-badge rec-sell">建議賣出</span>
+      </div>
+      <div class="conclusion">技術面短期過熱，建議觀察是否有回調，中期趨勢仍需確認。</div>
+      <div class="top-sig sig-pos">📈 站上 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">7.2</div>
+      <div class="chg-val up">+1.52%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:69%"></div>
+    <div class="pbar-dot" style="left:calc(69% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔5.6</span><span>🔻7.0</span>
+    <span class="cur">▲7.2</span><span>🔺7.9</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 6.9</div>
+        <div class="chip">MA20 6.8</div>
+        <div class="chip">MA60 8.3</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 81/62</div>
+        <div class="chip">RSI 47</div>
+        <div class="chip">布↑8.0</div>
+        <div class="chip">布↓5.7</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip red">外資 -1.2億</div>
+        <div class="chip red">投信 —</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 7 支撐 → 有機會嘗試挑戰 8 壓力區</div><div class="sc-row dn">② 若跌破 7 → 下一支撐看 6，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>20 日均線（7）能否持續支撐</li><li>支撐區 7 是否守住</li><li>KD 偏高（81），觀察是否出現死叉</li></ul>
+</div>
+</div>
+</div>
+<div id="grp-stock" class="group-label">📈 個股</div>
+<div class="card-grid" id="grid-stock">
+<div class="card changed" data-sid="2317" data-name="鴻海" data-light="🟡">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-neu">—</span>
+      <div class="name-row">
+        <span class="type-stk">個股</span><span class="sid">2317</span><span class="sname">鴻海</span>
+        <span class="badge-chg">▼→—</span>
+      </div>
+      <div class="conclusion">短線站上均線，但訊號分歧，需更多確認方向。</div>
+      <div class="top-sig sig-pos">📈 站上 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">228.0</div>
+      <div class="chg-val up">+1.79%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:55%"></div>
+    <div class="pbar-dot" style="left:calc(55% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔204.0</span><span>🔻222.2</span>
+    <span class="cur">▲228.0</span><span>🔺247.4</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 225.0</div>
+        <div class="chip">MA20 224.9</div>
+        <div class="chip">MA60 240.4</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 71/61</div>
+        <div class="chip">RSI 44</div>
+        <div class="chip">布↑247.4</div>
+        <div class="chip">布↓202.3</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip green">外資 +3102萬</div>
+        <div class="chip red">投信 -11萬</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"><div class="chip green">收入 +46.5%</div><div class="chip">殖利率 3.2%</div></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 222 支撐 → 有機會嘗試挑戰 247 壓力區</div><div class="sc-row dn">② 若跌破 222 → 下一支撐看 204，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>20 日均線（225）能否持續支撐</li><li>支撐區 222 是否守住</li><li>KD 偏高（71），觀察是否出現死叉</li></ul>
+</div>
+</div><div class="card changed" data-sid="2303" data-name="聯電" data-light="🟡">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-neu">—</span>
+      <div class="name-row">
+        <span class="type-stk">個股</span><span class="sid">2303</span><span class="sname">聯電</span>
+        <span class="badge-chg">▼→—</span>
+      </div>
+      <div class="conclusion">短線站上均線，但訊號分歧，需更多確認方向。</div>
+      <div class="top-sig sig-pos">📈 站上 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">94.7</div>
+      <div class="chg-val up">+1.94%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:57%"></div>
+    <div class="pbar-dot" style="left:calc(57% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔79.4</span><span>🔻101.2</span>
+    <span class="cur">▲94.7</span><span>🔺106.3</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 92.3</div>
+        <div class="chip">MA20 93.4</div>
+        <div class="chip">MA60 123.1</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 65/56</div>
+        <div class="chip">RSI 45</div>
+        <div class="chip">布↑105.0</div>
+        <div class="chip">布↓81.8</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip red">外資 -8465萬</div>
+        <div class="chip green">投信 +8664萬</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"><div class="chip green">收入 +25.6%</div><div class="chip">殖利率 2.8%</div></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 101 支撐 → 有機會嘗試挑戰 106 壓力區</div><div class="sc-row dn">② 若跌破 101 → 下一支撐看 79，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>20 日均線（93）能否持續支撐</li><li>支撐區 101 是否守住</li><li>外資連續賣超是否改變方向</li></ul>
+</div>
+</div><div class="card" data-sid="2454" data-name="聯發科" data-light="🟢">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-bull">▲</span>
+      <div class="name-row">
+        <span class="type-stk">個股</span><span class="sid">2454</span><span class="sname">聯發科</span>
+        <span class="rec-badge rec-buy">可買進</span>
+      </div>
+      <div class="conclusion">多項指標偏強，均線向上，趨勢明確，但留意追高風險。</div>
+      <div class="top-sig sig-pos">📈 站上 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">3,995.0</div>
+      <div class="chg-val up">+1.78%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:76%"></div>
+    <div class="pbar-dot" style="left:calc(76% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔3,115.0</span><span>🔻3,691.5</span>
+    <span class="cur">▲3,995.0</span><span>🔺4,275.3</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 3,951.0</div>
+        <div class="chip">MA20 3,819.5</div>
+        <div class="chip">MA60 4,268.0</div>
+        <div class="chip">↗上彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 68/64</div>
+        <div class="chip">RSI 48</div>
+        <div class="chip">布↑4,250.6</div>
+        <div class="chip">布↓3,388.4</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip green">外資 +55萬</div>
+        <div class="chip green">投信 +220萬</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"><div class="chip green">收入 +18.3%</div><div class="chip">殖利率 1.4%</div></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 3692 支撐 → 有機會嘗試挑戰 4275 壓力區</div><div class="sc-row dn">② 若跌破 3692 → 下一支撐看 3115，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>20 日均線（3820）能否持續支撐</li><li>支撐區 3692 是否守住</li><li>外資連續買超是否改變方向</li></ul>
+</div>
+</div><div class="card" data-sid="2412" data-name="中華電" data-light="🟢">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-bull">▲</span>
+      <div class="name-row">
+        <span class="type-stk">個股</span><span class="sid">2412</span><span class="sname">中華電</span>
+        <span class="rec-badge rec-buy">可買進</span>
+      </div>
+      <div class="conclusion">多項指標偏強，均線向上，趨勢明確，但留意追高風險。</div>
+      <div class="top-sig sig-neg">📉 跌破 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">159.5</div>
+      <div class="chg-val dn">-0.93%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:70%"></div>
+    <div class="pbar-dot" style="left:calc(70% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔136.5</span><span>🔻155.1</span>
+    <span class="cur">▲159.5</span><span>🔺169.3</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 162.7</div>
+        <div class="chip">MA20 163.2</div>
+        <div class="chip">MA60 153.7</div>
+        <div class="chip">↗上彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 25/36</div>
+        <div class="chip">RSI 37</div>
+        <div class="chip">布↑167.6</div>
+        <div class="chip">布↓158.7</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip red">外資 -3617萬</div>
+        <div class="chip green">投信 +6571萬</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"><div class="chip green">收入 +16.7%</div><div class="chip">殖利率 3.2%</div></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 155 支撐 → 有機會嘗試挑戰 169 壓力區</div><div class="sc-row dn">② 若跌破 155 → 下一支撐看 136，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>近 3 天能否站回 20 日均線（163）</li><li>支撐區 155 是否守住</li><li>KD 偏低（25），觀察是否出現黃金交叉</li></ul>
+</div>
+</div><div class="card" data-sid="2330" data-name="台積電" data-light="🟡">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-neu">—</span>
+      <div class="name-row">
+        <span class="type-stk">個股</span><span class="sid">2330</span><span class="sname">台積電</span>
+        <span class="badge-heat hot">🔥 過熱</span>
+      </div>
+      <div class="conclusion">技術面短期過熱，建議觀察是否有回調，中期趨勢偏多。</div>
+      <div class="top-sig sig-pos">📈 站上 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">2,315.0</div>
+      <div class="chg-val up">+0.22%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:78%"></div>
+    <div class="pbar-dot" style="left:calc(78% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔1,970.0</span><span>🔻2,167.2</span>
+    <span class="cur">▲2,315.0</span><span>🔺2,411.4</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 2,273.0</div>
+        <div class="chip">MA20 2,216.0</div>
+        <div class="chip">MA60 2,364.3</div>
+        <div class="chip">↗上彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 82/70</div>
+        <div class="chip">RSI 48</div>
+        <div class="chip">布↑2,427.9</div>
+        <div class="chip">布↓2,004.1</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip red">外資 -1816萬</div>
+        <div class="chip green">投信 +254萬</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"><div class="chip green">收入 +50.9%</div><div class="chip">殖利率 0.9%</div></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 2167 支撐 → 有機會嘗試挑戰 2411 壓力區</div><div class="sc-row dn">② 若跌破 2167 → 下一支撐看 1970，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>20 日均線（2216）能否持續支撐</li><li>支撐區 2167 是否守住</li><li>KD 偏高（82），觀察是否出現死叉</li></ul>
+</div>
+</div><div class="card" data-sid="2308" data-name="台達電" data-light="🟡">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-neu">—</span>
+      <div class="name-row">
+        <span class="type-stk">個股</span><span class="sid">2308</span><span class="sname">台達電</span>
+        <span class="badge-heat hot">🔥 過熱</span>
+      </div>
+      <div class="conclusion">技術面短期過熱，建議觀察是否有回調，中期趨勢仍需確認。</div>
+      <div class="top-sig sig-pos">📈 站上 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">1,235.0</div>
+      <div class="chg-val up">+9.78%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:79%"></div>
+    <div class="pbar-dot" style="left:calc(79% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔864.0</span><span>🔻1,184.5</span>
+    <span class="cur">▲1,235.0</span><span>🔺1,331.6</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 1,163.0</div>
+        <div class="chip">MA20 1,123.2</div>
+        <div class="chip">MA60 1,505.1</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 83/72</div>
+        <div class="chip">RSI 50</div>
+        <div class="chip">布↑1,328.1</div>
+        <div class="chip">布↓918.4</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip red">外資 -691萬</div>
+        <div class="chip red">投信 -132萬</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"><div class="chip green">收入 +31.1%</div><div class="chip">殖利率 1.0%</div></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 1185 支撐 → 有機會嘗試挑戰 1332 壓力區</div><div class="sc-row dn">② 若跌破 1185 → 下一支撐看 864，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>20 日均線（1123）能否持續支撐</li><li>支撐區 1185 是否守住</li><li>KD 偏高（83），觀察是否出現死叉</li></ul>
+</div>
+</div><div class="card" data-sid="3711" data-name="日月光投控" data-light="🟡">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-neu">—</span>
+      <div class="name-row">
+        <span class="type-stk">個股</span><span class="sid">3711</span><span class="sname">日月光投控</span>
+        
+      </div>
+      <div class="conclusion">短線站上均線，但訊號分歧，需更多確認方向。</div>
+      <div class="top-sig sig-pos">📈 站上 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">588.0</div>
+      <div class="chg-val up">+4.26%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:76%"></div>
+    <div class="pbar-dot" style="left:calc(76% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔451.0</span><span>🔻539.8</span>
+    <span class="cur">▲588.0</span><span>🔺631.0</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 560.0</div>
+        <div class="chip">MA20 544.2</div>
+        <div class="chip">MA60 628.6</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 79/64</div>
+        <div class="chip">RSI 49</div>
+        <div class="chip">布↑632.1</div>
+        <div class="chip">布↓456.3</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip red">外資 -1325萬</div>
+        <div class="chip green">投信 +1955萬</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"><div class="chip green">收入 +44.8%</div><div class="chip">殖利率 1.2%</div></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 540 支撐 → 有機會嘗試挑戰 631 壓力區</div><div class="sc-row dn">② 若跌破 540 → 下一支撐看 451，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>20 日均線（544）能否持續支撐</li><li>支撐區 540 是否守住</li><li>KD 偏高（79），觀察是否出現死叉</li></ul>
+</div>
+</div><div class="card" data-sid="2881" data-name="富邦金" data-light="🔴">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-bear">▼</span>
+      <div class="name-row">
+        <span class="type-stk">個股</span><span class="sid">2881</span><span class="sname">富邦金</span>
+        <span class="rec-badge rec-sell">建議賣出</span>
+      </div>
+      <div class="conclusion">跌破中期均線，中期趨勢轉弱，宜觀望為主。</div>
+      <div class="top-sig sig-neg">📉 跌破 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">136.0</div>
+      <div class="chg-val dn">-1.45%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:28%"></div>
+    <div class="pbar-dot" style="left:calc(28% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔125.0</span><span>🔻138.3</span>
+    <span class="cur">▲136.0</span><span>🔺163.7</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 139.1</div>
+        <div class="chip">MA20 145.6</div>
+        <div class="chip">MA60 151.7</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 56/50</div>
+        <div class="chip">RSI 31</div>
+        <div class="chip">布↑163.9</div>
+        <div class="chip">布↓127.2</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip green">外資 +2224萬</div>
+        <div class="chip red">投信 -2112萬</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"><div class="chip red">收入 -19.8%</div><div class="chip">殖利率 3.1%</div></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 138 支撐 → 有機會嘗試挑戰 164 壓力區</div><div class="sc-row dn">② 若跌破 138 → 下一支撐看 125，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>近 3 天能否站回 20 日均線（146）</li><li>支撐區 138 是否守住</li><li>外資連續買超是否改變方向</li></ul>
+</div>
+</div><div class="card" data-sid="2891" data-name="中信金" data-light="🔴">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-bear">▼</span>
+      <div class="name-row">
+        <span class="type-stk">個股</span><span class="sid">2891</span><span class="sname">中信金</span>
+        <span class="badge-heat cold">🧊 超跌</span><span class="rec-badge rec-sell">建議賣出</span>
+      </div>
+      <div class="conclusion">技術面短期超跌，若基本面無惡化，可留意反彈機會。</div>
+      <div class="top-sig sig-neg">📉 跌破 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">65.2</div>
+      <div class="chg-val dn">-1.95%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:20%"></div>
+    <div class="pbar-dot" style="left:calc(20% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔61.5</span><span>🔻66.2</span>
+    <span class="cur">▲65.2</span><span>🔺80.4</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 67.4</div>
+        <div class="chip">MA20 71.3</div>
+        <div class="chip">MA60 71.0</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 41/40</div>
+        <div class="chip">RSI 30</div>
+        <div class="chip">布↑80.2</div>
+        <div class="chip">布↓62.4</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip green">外資 +7218萬</div>
+        <div class="chip red">投信 -8867萬</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"><div class="chip green">收入 +6.8%</div><div class="chip">殖利率 3.8%</div></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 66 支撐 → 有機會嘗試挑戰 80 壓力區</div><div class="sc-row dn">② 若跌破 66 → 下一支撐看 62，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>近 3 天能否站回 20 日均線（71）</li><li>支撐區 66 是否守住</li><li>外資連續買超是否改變方向</li></ul>
+</div>
+</div><div class="card" data-sid="2884" data-name="玉山金" data-light="🔴">
+  <div class="card-top">
+    <div class="ct-left">
+      <span class="light light-bear">▼</span>
+      <div class="name-row">
+        <span class="type-stk">個股</span><span class="sid">2884</span><span class="sname">玉山金</span>
+        <span class="badge-heat cold">🧊 超跌</span><span class="rec-badge rec-sell">建議賣出</span>
+      </div>
+      <div class="conclusion">技術面短期超跌，若基本面無惡化，可留意反彈機會。</div>
+      <div class="top-sig sig-neg">📉 跌破 20 日均線</div>
+    </div>
+    <div class="ct-right">
+      <div class="close-price">39.1</div>
+      <div class="chg-val ">+0.00%</div>
+      <div class="toggle-btn">詳情<span class="toggle-icon">＋</span></div>
+    </div>
+  </div>
+  <div class="pbar">
+  <div class="pbar-track"><div class="pbar-fill" style="width:13%"></div>
+    <div class="pbar-dot" style="left:calc(13% - 5px)"></div></div>
+  <div class="pbar-labels">
+    <span>⛔37.5</span><span>🔻41.5</span>
+    <span class="cur">▲39.1</span><span>🔺50.0</span>
+  </div>
+</div>
+  <div class="detail">
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">均線</div>
+      <div class="chips">
+        <div class="chip">MA5 39.5</div>
+        <div class="chip">MA20 42.9</div>
+        <div class="chip">MA60 45.5</div>
+        <div class="chip">↘下彎</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">動能</div>
+      <div class="chips">
+        <div class="chip">KD 35/30</div>
+        <div class="chip">RSI 23</div>
+        <div class="chip">布↑50.7</div>
+        <div class="chip">布↓35.1</div>
+      </div>
+    </div>
+  </div>
+  <div class="d-row">
+    <div class="d-col">
+      <div class="d-label">法人 5 日</div>
+      <div class="chips">
+        <div class="chip red">外資 -1675萬</div>
+        <div class="chip red">投信 -1134萬</div>
+      </div>
+    </div>
+    <div class="d-col">
+      <div class="d-label">基本面</div>
+      <div class="chips"><div class="chip green">收入 +14.6%</div><div class="chip">殖利率 3.6%</div></div>
+    </div>
+  </div>
+  <div class="d-label mt8">走勢情境</div>
+  <div class="scenarios"><div class="sc-row up">① 若守住 42 支撐 → 有機會嘗試挑戰 50 壓力區</div><div class="sc-row dn">② 若跌破 42 → 下一支撐看 38，中期趨勢可能轉弱</div></div>
+  <div class="d-label mt8">觀察重點</div>
+  <ul class="obs"><li>近 3 天能否站回 20 日均線（43）</li><li>支撐區 42 是否守住</li><li>外資連續賣超是否改變方向</li></ul>
+</div>
+</div>
+</div>
+<div class="lesson">
+  <div class="lesson-hd">📚 指標小學堂</div>
+  <div class="lesson-title">殖利率</div>
+  <div class="lesson-body">除息金額 ÷ 股價。高股息 ETF 重要指標。要分清楚是股價低還是配息多。</div>
+</div>
+<div class="disc">價位與燈號為指標推算的參考值，不保證走勢，投資請自行判斷。</div>
+<script>
+// 展開/收合（補償捲軸，讓卡片保持在同一視覺位置）
+document.querySelectorAll('.card-top').forEach(el=>{
+  el.addEventListener('click',()=>{
+    const card = el.closest('.card');
+    const before = card.getBoundingClientRect().top;
+    card.classList.toggle('open');
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        const after = card.getBoundingClientRect().top;
+        window.scrollBy(0, after - before);
+      });
+    });
+  });
+});
+document.querySelectorAll('.card.changed').forEach(c=>c.classList.add('open'));
+
+// 深淺色切換
+(function(){
+  const btn  = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+  function apply(t){
+    html.classList.remove('dark','light');
+    html.classList.add(t);
+    btn.textContent = t==='dark' ? '🌙' : '☀️';
+    localStorage.setItem('theme', t);
+  }
+  btn.addEventListener('click',()=>{
+    apply((localStorage.getItem('theme')||'dark')==='dark' ? 'light' : 'dark');
+  });
+  // 初始圖示同步（class 已由 head script 設好）
+  btn.textContent = (localStorage.getItem('theme')||'dark')==='dark' ? '🌙' : '☀️';
+})();
+
+// 搜尋 + 燈號篩選
+const inp    = document.getElementById('search');
+const clrBtn = document.getElementById('search-clear');
+const noRes  = document.getElementById('no-result');
+const grpE   = document.getElementById('grp-etf');
+const grpS   = document.getElementById('grp-stock');
+let activeLight = null;
+
+function filterCards(){
+  const q = inp.value.trim().toLowerCase();
+  clrBtn.style.display = q ? 'block' : 'none';
+  document.querySelectorAll('.card').forEach(c=>{
+    const matchQ = !q
+      || (c.dataset.sid  ||'').toLowerCase().includes(q)
+      || (c.dataset.name ||'').toLowerCase().includes(q);
+    const matchL = !activeLight || c.dataset.light === activeLight;
+    const match  = matchQ && matchL;
+    c.classList.toggle('hidden', !match);
+    if(match && q) c.classList.add('open');
+  });
+  const anyEtf   = [...document.querySelectorAll('#grid-etf .card')].some(c=>!c.classList.contains('hidden'));
+  const anyStock = [...document.querySelectorAll('#grid-stock .card')].some(c=>!c.classList.contains('hidden'));
+  if(grpE) grpE.classList.toggle('hidden', !anyEtf);
+  if(grpS) grpS.classList.toggle('hidden', !anyStock);
+  document.getElementById('grid-etf').classList.toggle('hidden', !anyEtf);
+  document.getElementById('grid-stock').classList.toggle('hidden', !anyStock);
+  noRes.style.display = (!anyEtf && !anyStock) ? 'block' : 'none';
+}
+
+inp.addEventListener('input', filterCards);
+clrBtn.addEventListener('click',()=>{ inp.value=''; filterCards(); inp.focus(); });
+
+// 燈號篩選鈕
+const LIGHT_MAP = {'hdr-bull':'🟢','hdr-neu':'🟡','hdr-bear':'🔴'};
+document.querySelectorAll('.hdr-bull,.hdr-neu,.hdr-bear').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const cls   = [...btn.classList].find(c=>LIGHT_MAP[c]);
+    const light = LIGHT_MAP[cls];
+    activeLight = (activeLight===light) ? null : light;
+    document.querySelectorAll('.hdr-bull,.hdr-neu,.hdr-bear').forEach(b=>b.classList.remove('active'));
+    if(activeLight) btn.classList.add('active');
+    filterCards();
+  });
+});
+
+// 導航：前一天
+(function(){
+  const d = new Date(window.__REPORT_DATE + 'T00:00:00');
+  const avail = (window.__AVAILABLE_DATES || []);
+
+  function prevTrade(dt){
+    const p = new Date(dt); p.setDate(p.getDate()-1);
+    while(p.getDay()===0||p.getDay()===6) p.setDate(p.getDate()-1);
+    return p;
+  }
+  function fmt(dt){
+    return dt.toISOString().slice(0,10);
+  }
+
+  const prevStr = fmt(prevTrade(d));
+  const btnPrev = document.getElementById('nav-prev');
+
+  if(avail.length && !avail.includes(prevStr)){
+    btnPrev.style.display = 'none';
+  } else {
+    btnPrev.addEventListener('click',()=>{ location.href = prevStr+'.html'; });
+  }
+})();
+</script>
+</body>
+</html>

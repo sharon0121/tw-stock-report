@@ -1,0 +1,1390 @@
+{
+  "date": "2026-12-08",
+  "stocks": {
+    "0050": {
+      "id": "0050",
+      "name": "元大台灣50",
+      "type": "etf",
+      "close": 91.3,
+      "change_pct": -0.38,
+      "ma5": 95.17,
+      "ma20": 94.74,
+      "ma60": 103.74,
+      "ma20_direction": "down",
+      "kd_k": 48.0,
+      "kd_d": 62.7,
+      "rsi": 46.9,
+      "bb_up": 104.53,
+      "bb_low": 84.94,
+      "resistance": 104.47,
+      "support": 93.62,
+      "risk_level": 83.5,
+      "div_yield": null,
+      "per": null,
+      "rev_growth": null,
+      "inst_5d": {
+        "foreign_net": -35347632,
+        "trust_net": 17949000,
+        "total_net": -46703725
+      },
+      "score": -4,
+      "light": "🔴",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 91.3 < MA20 95，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 91.3 < MA60 104，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_sell",
+          "score": -1,
+          "label": "🏃 法人 5 日合計賣超",
+          "desc": "外資+投信合計賣超 46,703,725 股，籌碼偏空"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "跌破中期均線，中期趨勢轉弱，宜觀望為主。",
+      "scenarios": [
+        "① 若守住 94 支撐 → 有機會嘗試挑戰 104 壓力區",
+        "② 若跌破 94 → 下一支撐看 84，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（95）",
+        "支撐區 94 是否守住",
+        "外資連續賣超是否改變方向"
+      ]
+    },
+    "009816": {
+      "id": "009816",
+      "name": "凱基台灣TOP50",
+      "type": "etf",
+      "close": 13.47,
+      "change_pct": -0.07,
+      "ma5": 13.98,
+      "ma20": 14.02,
+      "ma60": 15.36,
+      "ma20_direction": "down",
+      "kd_k": 45.4,
+      "kd_d": 59.7,
+      "rsi": 45.6,
+      "bb_up": 15.46,
+      "bb_low": 12.59,
+      "resistance": 15.51,
+      "support": 13.89,
+      "risk_level": 12.42,
+      "div_yield": null,
+      "per": null,
+      "rev_growth": null,
+      "inst_5d": {
+        "foreign_net": -29890473,
+        "trust_net": 0,
+        "total_net": -192750916
+      },
+      "score": -4,
+      "light": "🔴",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 13.47 < MA20 14，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 13.47 < MA60 15，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_sell",
+          "score": -1,
+          "label": "🏃 法人 5 日合計賣超",
+          "desc": "外資+投信合計賣超 192,750,916 股，籌碼偏空"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "跌破中期均線，中期趨勢轉弱，宜觀望為主。",
+      "scenarios": [
+        "① 若守住 14 支撐 → 有機會嘗試挑戰 16 壓力區",
+        "② 若跌破 14 → 下一支撐看 12，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（14）",
+        "支撐區 14 是否守住",
+        "外資連續賣超是否改變方向"
+      ]
+    },
+    "0056": {
+      "id": "0056",
+      "name": "元大高股息",
+      "type": "etf",
+      "close": 46.5,
+      "change_pct": -3.57,
+      "ma5": 48.14,
+      "ma20": 48.84,
+      "ma60": 53.1,
+      "ma20_direction": "down",
+      "kd_k": 56.0,
+      "kd_d": 58.5,
+      "rsi": 43.0,
+      "bb_up": 53.93,
+      "bb_low": 43.76,
+      "resistance": 53.94,
+      "support": 48.5,
+      "risk_level": 43.9,
+      "div_yield": null,
+      "per": null,
+      "rev_growth": null,
+      "inst_5d": {
+        "foreign_net": -8204865,
+        "trust_net": 6840000,
+        "total_net": -67527021
+      },
+      "score": -4,
+      "light": "🔴",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 46.5 < MA20 49，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 46.5 < MA60 53，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_sell",
+          "score": -1,
+          "label": "🏃 法人 5 日合計賣超",
+          "desc": "外資+投信合計賣超 67,527,021 股，籌碼偏空"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "跌破中期均線，中期趨勢轉弱，宜觀望為主。",
+      "scenarios": [
+        "① 若守住 48 支撐 → 有機會嘗試挑戰 54 壓力區",
+        "② 若跌破 48 → 下一支撐看 44，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（49）",
+        "支撐區 48 是否守住",
+        "外資連續賣超是否改變方向"
+      ]
+    },
+    "00878": {
+      "id": "00878",
+      "name": "國泰永續高股息",
+      "type": "etf",
+      "close": 28.5,
+      "change_pct": 0.42,
+      "ma5": 29.09,
+      "ma20": 29.91,
+      "ma60": 32.21,
+      "ma20_direction": "down",
+      "kd_k": 33.5,
+      "kd_d": 44.1,
+      "rsi": 40.8,
+      "bb_up": 32.52,
+      "bb_low": 27.3,
+      "resistance": 32.53,
+      "support": 29.86,
+      "risk_level": 27.51,
+      "div_yield": null,
+      "per": null,
+      "rev_growth": null,
+      "inst_5d": {
+        "foreign_net": -5374812,
+        "trust_net": 0,
+        "total_net": -102939262
+      },
+      "score": -4,
+      "light": "🔴",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 28.5 < MA20 30，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 28.5 < MA60 32，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_sell",
+          "score": -1,
+          "label": "🏃 法人 5 日合計賣超",
+          "desc": "外資+投信合計賣超 102,939,262 股，籌碼偏空"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "跌破中期均線，中期趨勢轉弱，宜觀望為主。",
+      "scenarios": [
+        "① 若守住 30 支撐 → 有機會嘗試挑戰 33 壓力區",
+        "② 若跌破 30 → 下一支撐看 28，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（30）",
+        "支撐區 30 是否守住",
+        "外資連續賣超是否改變方向"
+      ]
+    },
+    "00919": {
+      "id": "00919",
+      "name": "群益台灣精選高息",
+      "type": "etf",
+      "close": 27.4,
+      "change_pct": 0.77,
+      "ma5": 27.98,
+      "ma20": 29.05,
+      "ma60": 30.99,
+      "ma20_direction": "down",
+      "kd_k": 29.7,
+      "kd_d": 41.3,
+      "rsi": 37.2,
+      "bb_up": 31.75,
+      "bb_low": 26.35,
+      "resistance": 31.73,
+      "support": 28.72,
+      "risk_level": 26.45,
+      "div_yield": null,
+      "per": null,
+      "rev_growth": null,
+      "inst_5d": {
+        "foreign_net": -111246078,
+        "trust_net": 0,
+        "total_net": -658288782
+      },
+      "score": -4,
+      "light": "🔴",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 27.4 < MA20 29，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 27.4 < MA60 31，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_sell",
+          "score": -1,
+          "label": "🏃 法人 5 日合計賣超",
+          "desc": "外資+投信合計賣超 658,288,782 股，籌碼偏空"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "跌破中期均線，中期趨勢轉弱，宜觀望為主。",
+      "scenarios": [
+        "① 若守住 29 支撐 → 有機會嘗試挑戰 32 壓力區",
+        "② 若跌破 29 → 下一支撐看 26，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（29）",
+        "支撐區 29 是否守住",
+        "KD 偏低（30），觀察是否出現黃金交叉"
+      ]
+    },
+    "00406A": {
+      "id": "00406A",
+      "name": "主動中信台灣收益",
+      "type": "etf",
+      "close": 6.51,
+      "change_pct": 0.62,
+      "ma5": 6.81,
+      "ma20": 6.75,
+      "ma60": 8.18,
+      "ma20_direction": "down",
+      "kd_k": 50.3,
+      "kd_d": 62.7,
+      "rsi": 47.8,
+      "bb_up": 7.8,
+      "bb_low": 5.71,
+      "resistance": 7.86,
+      "support": 6.89,
+      "risk_level": 5.59,
+      "div_yield": null,
+      "per": null,
+      "rev_growth": null,
+      "inst_5d": {
+        "foreign_net": -426717085,
+        "trust_net": 0,
+        "total_net": -1222769355
+      },
+      "score": -4,
+      "light": "🔴",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 6.51 < MA20 7，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 6.51 < MA60 8，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_sell",
+          "score": -1,
+          "label": "🏃 法人 5 日合計賣超",
+          "desc": "外資+投信合計賣超 1,222,769,355 股，籌碼偏空"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "跌破中期均線，中期趨勢轉弱，宜觀望為主。",
+      "scenarios": [
+        "① 若守住 7 支撐 → 有機會嘗試挑戰 8 壓力區",
+        "② 若跌破 7 → 下一支撐看 6，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（7）",
+        "支撐區 7 是否守住",
+        "外資連續賣超是否改變方向"
+      ]
+    },
+    "00400A": {
+      "id": "00400A",
+      "name": "主動國泰動能高息",
+      "type": "etf",
+      "close": 11.06,
+      "change_pct": -7.14,
+      "ma5": 11.82,
+      "ma20": 11.53,
+      "ma60": 13.56,
+      "ma20_direction": "up",
+      "kd_k": 65.0,
+      "kd_d": 68.9,
+      "rsi": 49.0,
+      "bb_up": 13.28,
+      "bb_low": 9.78,
+      "resistance": 13.27,
+      "support": 11.55,
+      "risk_level": 9.54,
+      "div_yield": null,
+      "per": null,
+      "rev_growth": null,
+      "inst_5d": {
+        "foreign_net": 23101503,
+        "trust_net": 0,
+        "total_net": 35429836
+      },
+      "score": 0,
+      "light": "🟡",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 11.06 < MA20 12，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 11.06 < MA60 14，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_up",
+          "score": 1,
+          "label": "↗ 20 日均線上彎",
+          "desc": "均線向上，代表短期動能增強"
+        },
+        {
+          "key": "inst_buy",
+          "score": 1,
+          "label": "💰 法人 5 日合計買超",
+          "desc": "外資+投信合計買超 35,429,836 股，籌碼偏多"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "多空訊號分歧，目前處於整理狀態，等待方向明確。",
+      "scenarios": [
+        "① 若守住 12 支撐 → 有機會嘗試挑戰 13 壓力區",
+        "② 若跌破 12 → 下一支撐看 10，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（12）",
+        "支撐區 12 是否守住",
+        "外資連續買超是否改變方向"
+      ]
+    },
+    "00881": {
+      "id": "00881",
+      "name": "國泰台灣科技龍頭",
+      "type": "etf",
+      "close": 40.29,
+      "change_pct": 0.22,
+      "ma5": 42.01,
+      "ma20": 41.46,
+      "ma60": 46.9,
+      "ma20_direction": "down",
+      "kd_k": 48.3,
+      "kd_d": 63.4,
+      "rsi": 48.4,
+      "bb_up": 46.25,
+      "bb_low": 36.67,
+      "resistance": 46.16,
+      "support": 41.21,
+      "risk_level": 35.52,
+      "div_yield": null,
+      "per": null,
+      "rev_growth": null,
+      "inst_5d": {
+        "foreign_net": -288709,
+        "trust_net": 0,
+        "total_net": 6148980
+      },
+      "score": -2,
+      "light": "🔴",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 40.29 < MA20 41，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 40.29 < MA60 47，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_buy",
+          "score": 1,
+          "label": "💰 法人 5 日合計買超",
+          "desc": "外資+投信合計買超 6,148,980 股，籌碼偏多"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "跌破中期均線，中期趨勢轉弱，宜觀望為主。",
+      "scenarios": [
+        "① 若守住 41 支撐 → 有機會嘗試挑戰 46 壓力區",
+        "② 若跌破 41 → 下一支撐看 36，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（41）",
+        "支撐區 41 是否守住",
+        "外資連續賣超是否改變方向"
+      ]
+    },
+    "00927": {
+      "id": "00927",
+      "name": "群益半導體收益",
+      "type": "etf",
+      "close": 28.68,
+      "change_pct": 1.2,
+      "ma5": 29.42,
+      "ma20": 29.24,
+      "ma60": 33.44,
+      "ma20_direction": "down",
+      "kd_k": 47.4,
+      "kd_d": 59.2,
+      "rsi": 47.5,
+      "bb_up": 32.3,
+      "bb_low": 26.18,
+      "resistance": 32.4,
+      "support": 29.51,
+      "risk_level": 25.57,
+      "div_yield": null,
+      "per": null,
+      "rev_growth": null,
+      "inst_5d": {
+        "foreign_net": 3020649,
+        "trust_net": 0,
+        "total_net": -2074120
+      },
+      "score": -4,
+      "light": "🔴",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 28.68 < MA20 29，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 28.68 < MA60 33，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_sell",
+          "score": -1,
+          "label": "🏃 法人 5 日合計賣超",
+          "desc": "外資+投信合計賣超 2,074,120 股，籌碼偏空"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "跌破中期均線，中期趨勢轉弱，宜觀望為主。",
+      "scenarios": [
+        "① 若守住 30 支撐 → 有機會嘗試挑戰 32 壓力區",
+        "② 若跌破 30 → 下一支撐看 26，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（29）",
+        "支撐區 30 是否守住",
+        "外資連續買超是否改變方向"
+      ]
+    },
+    "00891": {
+      "id": "00891",
+      "name": "中信關鍵半導體",
+      "type": "etf",
+      "close": 27.67,
+      "change_pct": 0.55,
+      "ma5": 28.64,
+      "ma20": 28.19,
+      "ma60": 31.85,
+      "ma20_direction": "down",
+      "kd_k": 53.8,
+      "kd_d": 63.6,
+      "rsi": 48.6,
+      "bb_up": 31.71,
+      "bb_low": 24.66,
+      "resistance": 31.79,
+      "support": 28.05,
+      "risk_level": 24.24,
+      "div_yield": null,
+      "per": null,
+      "rev_growth": null,
+      "inst_5d": {
+        "foreign_net": 5339386,
+        "trust_net": 0,
+        "total_net": 4685735
+      },
+      "score": -2,
+      "light": "🔴",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 27.67 < MA20 28，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 27.67 < MA60 32，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_buy",
+          "score": 1,
+          "label": "💰 法人 5 日合計買超",
+          "desc": "外資+投信合計買超 4,685,735 股，籌碼偏多"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "跌破中期均線，中期趨勢轉弱，宜觀望為主。",
+      "scenarios": [
+        "① 若守住 28 支撐 → 有機會嘗試挑戰 32 壓力區",
+        "② 若跌破 28 → 下一支撐看 24，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（28）",
+        "支撐區 28 是否守住",
+        "外資連續買超是否改變方向"
+      ]
+    },
+    "2330": {
+      "id": "2330",
+      "name": "台積電",
+      "type": "stock",
+      "close": 2130.0,
+      "change_pct": -0.47,
+      "ma5": 2231.0,
+      "ma20": 2209.75,
+      "ma60": 2350.28,
+      "ma20_direction": "down",
+      "kd_k": 46.6,
+      "kd_d": 62.4,
+      "rsi": 47.3,
+      "bb_up": 2422.96,
+      "bb_low": 1996.54,
+      "resistance": 2408.98,
+      "support": 2160.14,
+      "risk_level": 1970.0,
+      "div_yield": 1.03,
+      "per": 21.78,
+      "rev_growth": 0.509,
+      "inst_5d": {
+        "foreign_net": -6452938,
+        "trust_net": -4663625,
+        "total_net": -10996913
+      },
+      "score": -3,
+      "light": "🔴",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 2130.0 < MA20 2210，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 2130.0 < MA60 2350，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_sell",
+          "score": -1,
+          "label": "🏃 法人 5 日合計賣超",
+          "desc": "外資+投信合計賣超 10,996,913 股，籌碼偏空"
+        },
+        {
+          "key": "rev_positive",
+          "score": 1,
+          "label": "📊 季度收入年增 50.9%",
+          "desc": "營收年增率為正，基本面向好"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "跌破中期均線，中期趨勢轉弱，宜觀望為主。",
+      "scenarios": [
+        "① 若守住 2160 支撐 → 有機會嘗試挑戰 2409 壓力區",
+        "② 若跌破 2160 → 下一支撐看 1970，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（2210）",
+        "支撐區 2160 是否守住",
+        "外資連續賣超是否改變方向"
+      ]
+    },
+    "2454": {
+      "id": "2454",
+      "name": "聯發科",
+      "type": "stock",
+      "close": 3775.0,
+      "change_pct": 1.34,
+      "ma5": 3854.0,
+      "ma20": 3839.75,
+      "ma60": 4222.25,
+      "ma20_direction": "up",
+      "kd_k": 39.0,
+      "kd_d": 50.4,
+      "rsi": 47.1,
+      "bb_up": 4221.64,
+      "bb_low": 3457.86,
+      "resistance": 4260.82,
+      "support": 3786.12,
+      "risk_level": 3115.0,
+      "div_yield": 1.44,
+      "per": 59.92,
+      "rev_growth": 0.183,
+      "inst_5d": {
+        "foreign_net": -6944,
+        "trust_net": 637404,
+        "total_net": 319702
+      },
+      "score": 1,
+      "light": "🟡",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 3775.0 < MA20 3840，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 3775.0 < MA60 4222，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_up",
+          "score": 1,
+          "label": "↗ 20 日均線上彎",
+          "desc": "均線向上，代表短期動能增強"
+        },
+        {
+          "key": "inst_buy",
+          "score": 1,
+          "label": "💰 法人 5 日合計買超",
+          "desc": "外資+投信合計買超 319,702 股，籌碼偏多"
+        },
+        {
+          "key": "rev_positive",
+          "score": 1,
+          "label": "📊 季度收入年增 18.3%",
+          "desc": "營收年增率為正，基本面向好"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "多空訊號分歧，目前處於整理狀態，等待方向明確。",
+      "scenarios": [
+        "① 若守住 3786 支撐 → 有機會嘗試挑戰 4261 壓力區",
+        "② 若跌破 3786 → 下一支撐看 3115，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（3840）",
+        "支撐區 3786 是否守住",
+        "外資連續賣超是否改變方向"
+      ]
+    },
+    "2317": {
+      "id": "2317",
+      "name": "鴻海",
+      "type": "stock",
+      "close": 217.0,
+      "change_pct": 1.4,
+      "ma5": 221.2,
+      "ma20": 222.32,
+      "ma60": 238.63,
+      "ma20_direction": "down",
+      "kd_k": 48.5,
+      "kd_d": 56.7,
+      "rsi": 48.0,
+      "bb_up": 242.78,
+      "bb_low": 201.87,
+      "resistance": 243.89,
+      "support": 221.32,
+      "risk_level": 204.0,
+      "div_yield": 3.35,
+      "per": 12.95,
+      "rev_growth": 0.465,
+      "inst_5d": {
+        "foreign_net": 10842608,
+        "trust_net": -3117921,
+        "total_net": 6415109
+      },
+      "score": -1,
+      "light": "🟡",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 217.0 < MA20 222，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 217.0 < MA60 239，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_buy",
+          "score": 1,
+          "label": "💰 法人 5 日合計買超",
+          "desc": "外資+投信合計買超 6,415,109 股，籌碼偏多"
+        },
+        {
+          "key": "rev_positive",
+          "score": 1,
+          "label": "📊 季度收入年增 46.5%",
+          "desc": "營收年增率為正，基本面向好"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "多空訊號分歧，目前處於整理狀態，等待方向明確。",
+      "scenarios": [
+        "① 若守住 221 支撐 → 有機會嘗試挑戰 244 壓力區",
+        "② 若跌破 221 → 下一支撐看 204，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（222）",
+        "支撐區 221 是否守住",
+        "外資連續買超是否改變方向"
+      ]
+    },
+    "2308": {
+      "id": "2308",
+      "name": "台達電",
+      "type": "stock",
+      "close": 1075.0,
+      "change_pct": -0.46,
+      "ma5": 1143.0,
+      "ma20": 1116.5,
+      "ma60": 1470.17,
+      "ma20_direction": "down",
+      "kd_k": 46.5,
+      "kd_d": 61.9,
+      "rsi": 50.9,
+      "bb_up": 1310.9,
+      "bb_low": 922.1,
+      "resistance": 1322.95,
+      "support": 1167.08,
+      "risk_level": 864.0,
+      "div_yield": 1.07,
+      "per": 32.43,
+      "rev_growth": 0.311,
+      "inst_5d": {
+        "foreign_net": 2408562,
+        "trust_net": -1181113,
+        "total_net": 900472
+      },
+      "score": -1,
+      "light": "🟡",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 1075.0 < MA20 1116，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 1075.0 < MA60 1470，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_buy",
+          "score": 1,
+          "label": "💰 法人 5 日合計買超",
+          "desc": "外資+投信合計買超 900,472 股，籌碼偏多"
+        },
+        {
+          "key": "rev_positive",
+          "score": 1,
+          "label": "📊 季度收入年增 31.1%",
+          "desc": "營收年增率為正，基本面向好"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "多空訊號分歧，目前處於整理狀態，等待方向明確。",
+      "scenarios": [
+        "① 若守住 1167 支撐 → 有機會嘗試挑戰 1323 壓力區",
+        "② 若跌破 1167 → 下一支撐看 864，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（1116）",
+        "支撐區 1167 是否守住",
+        "外資連續買超是否改變方向"
+      ]
+    },
+    "2303": {
+      "id": "2303",
+      "name": "聯電",
+      "type": "stock",
+      "close": 88.9,
+      "change_pct": 2.07,
+      "ma5": 91.02,
+      "ma20": 92.31,
+      "ma60": 120.51,
+      "ma20_direction": "down",
+      "kd_k": 40.3,
+      "kd_d": 48.2,
+      "rsi": 46.7,
+      "bb_up": 103.71,
+      "bb_low": 80.91,
+      "resistance": 105.61,
+      "support": 99.95,
+      "risk_level": 79.4,
+      "div_yield": 3.0,
+      "per": 12.87,
+      "rev_growth": 0.256,
+      "inst_5d": {
+        "foreign_net": -42317559,
+        "trust_net": 27471909,
+        "total_net": -16667342
+      },
+      "score": -3,
+      "light": "🔴",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 88.9 < MA20 92，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 88.9 < MA60 121，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_sell",
+          "score": -1,
+          "label": "🏃 法人 5 日合計賣超",
+          "desc": "外資+投信合計賣超 16,667,342 股，籌碼偏空"
+        },
+        {
+          "key": "rev_positive",
+          "score": 1,
+          "label": "📊 季度收入年增 25.6%",
+          "desc": "營收年增率為正，基本面向好"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "跌破中期均線，中期趨勢轉弱，宜觀望為主。",
+      "scenarios": [
+        "① 若守住 100 支撐 → 有機會嘗試挑戰 106 壓力區",
+        "② 若跌破 100 → 下一支撐看 79，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（92）",
+        "支撐區 100 是否守住",
+        "外資連續賣超是否改變方向"
+      ]
+    },
+    "3711": {
+      "id": "3711",
+      "name": "日月光投控",
+      "type": "stock",
+      "close": 538.0,
+      "change_pct": -0.74,
+      "ma5": 562.2,
+      "ma20": 542.5,
+      "ma60": 624.93,
+      "ma20_direction": "down",
+      "kd_k": 56.8,
+      "kd_d": 63.9,
+      "rsi": 48.6,
+      "bb_up": 626.63,
+      "bb_low": 458.37,
+      "resistance": 628.31,
+      "support": 537.97,
+      "risk_level": 451.0,
+      "div_yield": 1.21,
+      "per": 31.11,
+      "rev_growth": 0.448,
+      "inst_5d": {
+        "foreign_net": -6856372,
+        "trust_net": 13594556,
+        "total_net": 4181149
+      },
+      "score": -1,
+      "light": "🟡",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 538.0 < MA20 542，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 538.0 < MA60 625，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_buy",
+          "score": 1,
+          "label": "💰 法人 5 日合計買超",
+          "desc": "外資+投信合計買超 4,181,149 股，籌碼偏多"
+        },
+        {
+          "key": "rev_positive",
+          "score": 1,
+          "label": "📊 季度收入年增 44.8%",
+          "desc": "營收年增率為正，基本面向好"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "多空訊號分歧，目前處於整理狀態，等待方向明確。",
+      "scenarios": [
+        "① 若守住 538 支撐 → 有機會嘗試挑戰 628 壓力區",
+        "② 若跌破 538 → 下一支撐看 451，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（542）",
+        "支撐區 538 是否守住",
+        "外資連續賣超是否改變方向"
+      ]
+    },
+    "2881": {
+      "id": "2881",
+      "name": "富邦金",
+      "type": "stock",
+      "close": 125.5,
+      "change_pct": 0.0,
+      "ma5": 131.1,
+      "ma20": 141.9,
+      "ma60": 150.62,
+      "ma20_direction": "down",
+      "kd_k": 19.3,
+      "kd_d": 32.9,
+      "rsi": 32.3,
+      "bb_up": 163.6,
+      "bb_low": 120.2,
+      "resistance": 163.55,
+      "support": 137.56,
+      "risk_level": 124.5,
+      "div_yield": 3.39,
+      "per": 12.45,
+      "rev_growth": -0.281,
+      "inst_5d": {
+        "foreign_net": -7513827,
+        "trust_net": 2407140,
+        "total_net": -5340749
+      },
+      "score": -5,
+      "light": "🔴",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 125.5 < MA20 142，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 125.5 < MA60 151，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_sell",
+          "score": -1,
+          "label": "🏃 法人 5 日合計賣超",
+          "desc": "外資+投信合計賣超 5,340,749 股，籌碼偏空"
+        },
+        {
+          "key": "rev_negative",
+          "score": -1,
+          "label": "📊 季度收入年減 28.1%",
+          "desc": "營收年增率為負，基本面偏弱"
+        }
+      ],
+      "heat_flag": "oversold",
+      "conclusion": "技術面短期超跌，若基本面無惡化，可留意反彈機會。",
+      "scenarios": [
+        "① 若守住 138 支撐 → 有機會嘗試挑戰 164 壓力區",
+        "② 若跌破 138 → 下一支撐看 124，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（142）",
+        "支撐區 138 是否守住",
+        "KD 偏低（19），觀察是否出現黃金交叉"
+      ]
+    },
+    "2891": {
+      "id": "2891",
+      "name": "中信金",
+      "type": "stock",
+      "close": 61.7,
+      "change_pct": 0.33,
+      "ma5": 63.7,
+      "ma20": 69.5,
+      "ma60": 70.75,
+      "ma20_direction": "down",
+      "kd_k": 15.6,
+      "kd_d": 25.3,
+      "rsi": 30.7,
+      "bb_up": 80.08,
+      "bb_low": 58.92,
+      "resistance": 80.34,
+      "support": 65.77,
+      "risk_level": 60.8,
+      "div_yield": 4.07,
+      "per": 14.93,
+      "rev_growth": 0.068,
+      "inst_5d": {
+        "foreign_net": 16436988,
+        "trust_net": -47712615,
+        "total_net": -29641702
+      },
+      "score": -3,
+      "light": "🔴",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 61.7 < MA20 70，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 61.7 < MA60 71，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_sell",
+          "score": -1,
+          "label": "🏃 法人 5 日合計賣超",
+          "desc": "外資+投信合計賣超 29,641,702 股，籌碼偏空"
+        },
+        {
+          "key": "rev_positive",
+          "score": 1,
+          "label": "📊 季度收入年增 6.8%",
+          "desc": "營收年增率為正，基本面向好"
+        }
+      ],
+      "heat_flag": "oversold",
+      "conclusion": "技術面短期超跌，若基本面無惡化，可留意反彈機會。",
+      "scenarios": [
+        "① 若守住 66 支撐 → 有機會嘗試挑戰 80 壓力區",
+        "② 若跌破 66 → 下一支撐看 61，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（70）",
+        "支撐區 66 是否守住",
+        "KD 偏低（16），觀察是否出現黃金交叉"
+      ]
+    },
+    "2884": {
+      "id": "2884",
+      "name": "玉山金",
+      "type": "stock",
+      "close": 38.5,
+      "change_pct": 0.39,
+      "ma5": 38.97,
+      "ma20": 41.65,
+      "ma60": 45.24,
+      "ma20_direction": "down",
+      "kd_k": 25.9,
+      "kd_d": 30.2,
+      "rsi": 36.4,
+      "bb_up": 48.96,
+      "bb_low": 34.34,
+      "resistance": 49.13,
+      "support": 41.37,
+      "risk_level": 37.5,
+      "div_yield": 3.65,
+      "per": 16.67,
+      "rev_growth": 0.146,
+      "inst_5d": {
+        "foreign_net": -19959072,
+        "trust_net": -404403,
+        "total_net": -18478478
+      },
+      "score": -3,
+      "light": "🔴",
+      "signals": [
+        {
+          "key": "below_ma20",
+          "score": -1,
+          "label": "📉 跌破 20 日均線",
+          "desc": "收盤 38.5 < MA20 42，短期買盤變弱"
+        },
+        {
+          "key": "below_ma60",
+          "score": -1,
+          "label": "🔴 跌破 60 日均線",
+          "desc": "收盤 38.5 < MA60 45，中期趨勢轉弱"
+        },
+        {
+          "key": "ma20_down",
+          "score": -1,
+          "label": "↘ 20 日均線下彎",
+          "desc": "均線向下，代表短期動能減弱"
+        },
+        {
+          "key": "inst_sell",
+          "score": -1,
+          "label": "🏃 法人 5 日合計賣超",
+          "desc": "外資+投信合計賣超 18,478,478 股，籌碼偏空"
+        },
+        {
+          "key": "rev_positive",
+          "score": 1,
+          "label": "📊 季度收入年增 14.6%",
+          "desc": "營收年增率為正，基本面向好"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "跌破中期均線，中期趨勢轉弱，宜觀望為主。",
+      "scenarios": [
+        "① 若守住 41 支撐 → 有機會嘗試挑戰 49 壓力區",
+        "② 若跌破 41 → 下一支撐看 38，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "近 3 天能否站回 20 日均線（42）",
+        "支撐區 41 是否守住",
+        "KD 偏低（26），觀察是否出現黃金交叉"
+      ]
+    },
+    "2412": {
+      "id": "2412",
+      "name": "中華電",
+      "type": "stock",
+      "close": 164.5,
+      "change_pct": -0.9,
+      "ma5": 162.4,
+      "ma20": 163.65,
+      "ma60": 154.97,
+      "ma20_direction": "up",
+      "kd_k": 43.9,
+      "kd_d": 37.7,
+      "rsi": 50.0,
+      "bb_up": 167.58,
+      "bb_low": 159.72,
+      "resistance": 169.29,
+      "support": 155.74,
+      "risk_level": 138.5,
+      "div_yield": 3.13,
+      "per": 30.46,
+      "rev_growth": 0.167,
+      "inst_5d": {
+        "foreign_net": 30003092,
+        "trust_net": 3534529,
+        "total_net": 33992145
+      },
+      "score": 5,
+      "light": "🟢",
+      "signals": [
+        {
+          "key": "above_ma20",
+          "score": 1,
+          "label": "📈 站上 20 日均線",
+          "desc": "收盤 164.5 > MA20 164，短期買盤強"
+        },
+        {
+          "key": "above_ma60",
+          "score": 1,
+          "label": "🟢 站上 60 日均線",
+          "desc": "收盤 164.5 > MA60 155，中期趨勢偏多"
+        },
+        {
+          "key": "ma20_up",
+          "score": 1,
+          "label": "↗ 20 日均線上彎",
+          "desc": "均線向上，代表短期動能增強"
+        },
+        {
+          "key": "inst_buy",
+          "score": 1,
+          "label": "💰 法人 5 日合計買超",
+          "desc": "外資+投信合計買超 33,992,145 股，籌碼偏多"
+        },
+        {
+          "key": "rev_positive",
+          "score": 1,
+          "label": "📊 季度收入年增 16.7%",
+          "desc": "營收年增率為正，基本面向好"
+        }
+      ],
+      "heat_flag": null,
+      "conclusion": "多項指標偏強，均線向上，趨勢明確，但留意追高風險。",
+      "scenarios": [
+        "① 若守住 156 支撐 → 有機會嘗試挑戰 169 壓力區",
+        "② 若跌破 156 → 下一支撐看 138，中期趨勢可能轉弱"
+      ],
+      "observations": [
+        "20 日均線（164）能否持續支撐",
+        "支撐區 156 是否守住",
+        "外資連續買超是否改變方向"
+      ]
+    }
+  },
+  "summary": {
+    "green": 1,
+    "yellow": 5,
+    "red": 14
+  }
+}
